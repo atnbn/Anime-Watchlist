@@ -1,0 +1,28 @@
+:root {
+  /* Common Colors (Stay the same) */
+  --primary: #ff4757;
+  --accent: #fbc531;
+  --success: #2ed573;
+
+  /* Dark Theme (Default) */
+  --bg-body: #0f0f1a;
+  --bg-surface: #1e1e2e; /* Cards, Header, Modals */
+  --bg-input: #2a2a3d;
+  --text-main: #ffffff;
+  --text-dim: #a0a0b0;
+  --border: rgba(255, 255, 255, 0.1);
+  --shadow: rgba(0, 0, 0, 0.4);
+  --overlay: rgba(0, 0, 0, 0.85);
+}
+
+/* Light Theme Overrides */
+body.light-theme {
+  --bg-body: #f1f2f6;
+  --bg-surface: #ffffff;
+  --bg-input: #e1e2e7;
+  --text-main: #2f3542;
+  --text-dim: #57606f;
+  --border: rgba(0, 0, 0, 0.1);
+  --shadow: rgba(0, 0, 0, 0.1);
+  --overlay: rgba(0, 0, 0, 0.5);
+}

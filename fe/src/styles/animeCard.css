@@ -1,0 +1,163 @@
+:root {
+  --primary: #ff4757;
+  --bg-card: rgba(22, 22, 37, 0.65);
+  --glass: rgba(255, 255, 255, 0.025);
+  --text-main: #e9eef8;
+  --text-dim: #9aa0b2;
+  --accent: #fbc531;
+  --radius: 12px;
+  --transition: 320ms cubic-bezier(0.2, 0.9, 0.2, 1);
+  --card-shadow: 0 18px 40px rgba(2, 6, 23, 0.6);
+}
+
+.anime-card {
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.01),
+    rgba(255, 255, 255, 0.02)
+  );
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition:
+    transform var(--transition),
+    box-shadow var(--transition),
+    border-color var(--transition);
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  cursor: pointer;
+  will-change: transform;
+  /* max-width: 400px;
+  max-height: 600px; */
+}
+
+.anime-card:hover {
+  transform: translateY(-10px);
+  box-shadow: var(--card-shadow);
+  border-color: rgba(255, 71, 87, 0.12);
+}
+
+/* Poster */
+.poster-container {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2/3;
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.25));
+}
+.poster {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 520ms cubic-bezier(0.2, 0.9, 0.2, 1);
+  display: block;
+}
+.anime-card:hover .poster {
+  transform: scale(1.06);
+}
+
+/* small badge and action */
+.score {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: linear-gradient(180deg, var(--accent), #f3c24a);
+  color: #000;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+}
+
+.card-actions {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  display: flex;
+  gap: 8px;
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity var(--transition),
+    transform var(--transition);
+}
+.anime-card:hover .card-actions {
+  opacity: 1;
+  transform: translateY(0);
+}
+.card-action {
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  color: var(--text-main);
+  padding: 6px 8px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+}
+
+/* Content */
+.content {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-main);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-dim);
+  font-size: 0.82rem;
+}
+.genres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.genres span {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.02),
+    rgba(255, 255, 255, 0.01)
+  );
+  color: var(--text-dim);
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  border: 1px solid rgba(255, 255, 255, 0.02);
+}
+
+.synopsis {
+  color: var(--text-dim);
+  font-size: 0.82rem;
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Responsive row layout for larger screens (preserves existing structure) */
+@media (min-width: 768px) {
+  .anime-card.row {
+    flex-direction: row;
+    gap: 14px;
+    max-width: 800px;
+  }
+  .anime-card.row .poster-container {
+    width: 220px;
+    aspect-ratio: auto;
+  }
+  .anime-card.row .content {
+    padding: 18px;
+  }
+}
